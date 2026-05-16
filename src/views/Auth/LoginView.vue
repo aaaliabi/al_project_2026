@@ -32,7 +32,8 @@
             <v-btn 
               color="primary"
               @click="onSubmit"
-              :disabled="!valid"
+              :loading="loading"
+              :disabled="!valid || loading"
             >
               Login
             </v-btn>
@@ -60,14 +61,30 @@ export default {
       ]
     } 	
   },
+  computed: {
+    loading() {
+      return this.$store.getters.loading
+    }
+  },
   methods: {
-    onSubmit(){
-      if (this.$refs.form.validate()){
+    onSubmit() {
+      if (this.$refs.form.validate()) {
         const user = {
           email: this.email,
           password: this.password
         }
-        console.log(user)
+        this.$store.dispatch('loginUser', user)
+          .then(() => {
+            // Очистка формы
+            this.email = ""
+            this.password = ""
+            this.$refs.form.resetValidation()
+            // Переход на главную страницу
+            this.$router.push("/")
+          })
+          .catch((err) => {
+            console.log(err.message)
+          })
       }
     }
   }

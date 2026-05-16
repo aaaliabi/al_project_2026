@@ -40,6 +40,30 @@ export default {
           throw new Error('Упс... Ошибка регистрации')
         })
       }
+    },
+    async loginUser({ commit }, { email, password }) {
+      commit('clearError', null, { root: true })
+      commit('setLoading', true, { root: true })
+      
+      // Имитация запроса на сервер
+      let isRequestOk = true
+      
+      let promise = new Promise(function(resolve) {
+        setTimeout(() => resolve('Done'), 3000)
+      })
+      
+      if (isRequestOk) {
+        await promise.then(() => {
+          commit('setUser', new User(1, email, password))
+          commit('setLoading', false, { root: true })
+        })
+      } else {
+        await promise.then(() => {
+          commit('setLoading', false, { root: true })
+          commit('setError', 'Ошибка логина или пароля', { root: true })
+          throw new Error('Упс... Ошибка логина или пароля')
+        })
+      }
     }
   },
   getters: {
