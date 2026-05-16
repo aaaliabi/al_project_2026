@@ -5,7 +5,7 @@
         <h1 class="text--secondary mb-3 mt-3">My ads</h1>
         
         <v-card 
-          v-for="ad in myAds" 
+          v-for="ad in ads" 
           :key="ad.id" 
           class="mb-3" 
           max-width="1000"
@@ -29,6 +29,12 @@
             </v-col>
           </v-row>
         </v-card>
+        
+        <!-- Сообщение если нет объявлений -->
+        <v-card v-if="ads.length === 0" class="pa-5 text-center">
+          <h3 class="text--secondary">У вас пока нет объявлений</h3>
+          <v-btn color="primary" to="/new" class="mt-3">Create your first ad</v-btn>
+        </v-card>
       </v-col>
     </v-row>
   </v-container>
@@ -37,7 +43,7 @@
 <script>
 export default {
   computed: {
-    myAds() {
+    ads() {
       return this.$store.getters.myAds
     }
   }

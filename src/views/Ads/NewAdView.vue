@@ -58,7 +58,8 @@
             <v-btn 
               color="success"
               @click="createAd"
-              :disabled="!valid"
+              :loading="loading"
+              :disabled="!valid || loading"
             >Create Ad</v-btn>
           </v-flex>
         </v-layout>   
@@ -77,6 +78,11 @@ export default {
       promo: false
     } 	
   },
+  computed: {
+    loading() {
+      return this.$store.getters.loading
+    }
+  },
   methods: {
     createAd() {
       if (this.$refs.form.validate()) {
@@ -87,15 +93,18 @@ export default {
           src: "https://cdn.vuetifyjs.com/images/cards/cooking.png"
         }
         this.$store.dispatch("createAd", ad)
-        
-        // Очистка формы после создания
-        this.title = ""
-        this.description = ""
-        this.promo = false
-        this.$refs.form.resetValidation()
-        
-        // Переход на главную страницу
-        this.$router.push('/')
+          .then(() => {
+            // Очистка формы
+            this.title = ""
+            this.description = ""
+            this.promo = false
+            this.$refs.form.resetValidation()
+            // Переход на страницу моих объявлений
+            this.$router.push("/list")
+          })
+          .catch((err) => {
+            console.log(err)
+          })
       }
     }
   }
