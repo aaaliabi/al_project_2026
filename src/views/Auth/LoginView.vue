@@ -1,35 +1,34 @@
-<template> 
+<template>
   <v-container>
     <v-row justify="center">
       <v-col cols="12" sm="8" lg="6">
-        <v-card class="elevetion-12">
+        <v-card class="elevation-12">
           <v-toolbar dark color="primary">
             <v-toolbar-title>Login</v-toolbar-title>
           </v-toolbar>
           <v-card-text>
-            <v-form v-model="valid" ref="form" validation>
+            <v-form v-model="valid" ref="form" lazy-validation>
               <v-text-field
-                prepend-icon="mdi-account" 
-                name="email" 
-                label="Email" 
-                type="email" 
+                prepend-icon="mdi-account"
+                name="email"
+                label="Email"
+                type="email"
                 v-model="email"
-                :rules="emailRules" 
-              >
-              </v-text-field>
-              <v-text-field  
-                prepend-icon="mdi-lock" 
-                name="password" 
-                label="Password" 
-                type="password" 
+                :rules="emailRules"
+              />
+              <v-text-field
+                prepend-icon="mdi-lock"
+                name="password"
+                label="Password"
+                type="password"
                 v-model="password"
-                :rules="passwordRules" 
-              ></v-text-field>
-            </v-form> 
+                :rules="passwordRules"
+              />
+            </v-form>
           </v-card-text>
           <v-card-actions>
             <v-spacer></v-spacer>
-            <v-btn 
+            <v-btn
               color="primary"
               @click="onSubmit"
               :loading="loading"
@@ -37,16 +36,17 @@
             >
               Login
             </v-btn>
-          </v-card-actions>	
+          </v-card-actions>
         </v-card>
       </v-col>
-    </v-row> 
+    </v-row>
   </v-container>
 </template>
 
 <script>
 export default {
-  data () { 
+  name: 'LoginView',
+  data() {
     return {
       email: "",
       password: "",
@@ -57,9 +57,9 @@ export default {
       ],
       passwordRules: [
         v => !!v || 'Password is required',
-        v => (v && v.length >= 6) || 'Password must be more or equal than 6 characters'
+        v => (v && v.length >= 6) || 'Password must be at least 6 characters'
       ]
-    } 	
+    }
   },
   computed: {
     loading() {
@@ -75,11 +75,6 @@ export default {
         }
         this.$store.dispatch('loginUser', user)
           .then(() => {
-            // Очистка формы
-            this.email = ""
-            this.password = ""
-            this.$refs.form.resetValidation()
-            // Переход на главную страницу
             this.$router.push("/")
           })
           .catch((err) => {
@@ -88,5 +83,5 @@ export default {
       }
     }
   }
-} 
+}
 </script>
