@@ -7,6 +7,18 @@
             <v-toolbar-title>Registration</v-toolbar-title>
           </v-toolbar>
           <v-card-text>
+            <!-- Отображение ошибки -->
+            <v-alert
+              v-if="error"
+              type="error"
+              dense
+              closable
+              @click:close="clearError"
+              class="mb-3"
+            >
+              {{ error }}
+            </v-alert>
+            
             <v-form v-model="valid" ref="form" lazy-validation>
               <v-text-field
                 prepend-icon="mdi-account" 
@@ -40,7 +52,8 @@
             <v-btn 
               color="primary"
               @click="onSubmit"
-              :disabled="!valid"
+              :loading="loading"
+              :disabled="!valid || loading"
             >
               Create Account
             </v-btn>
@@ -73,7 +86,18 @@ export default {
       ]
     } 	
   },
+  computed: {
+    loading() {
+      return this.$store.getters.loading
+    },
+    error() {
+      return this.$store.getters.error
+    }
+  },
   methods: {
+    clearError() {
+      this.$store.dispatch('clearError')
+    },
     onSubmit() {
       if (this.$refs.form.validate()) {
         const user = {
@@ -81,14 +105,18 @@ export default {
           password: this.password
         }
         this.$store.dispatch('registerUser', user)
-        console.log('User registered:', user)
-        
-        // Очистка формы и переход на главную
-        this.email = ""
-        this.password = ""
-        this.confirmPassword = ""
-        this.$refs.form.resetValidation()
-        this.$router.push('/')
+          .then(() => {
+            // Очистка формы
+            this.email = ""
+            this.password = ""
+            this.confirmPassword = ""
+            this.$refs.form.resetValidation()
+            // Переход на главную страницу
+            this.$router.push("/")
+          })
+          .catch((err) => {
+            console.log(err.message)
+          })
       }
     }
   }
